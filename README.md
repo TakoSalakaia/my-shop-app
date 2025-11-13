@@ -1,50 +1,109 @@
-# Welcome to your Expo app 👋
+🛒 My Shop App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native (Expo) · Expo Router · AsyncStorage · Permissions
 
-## Get started
+My Shop App is a fully functional mobile e-commerce application built with React Native and Expo Router.
+It includes authentication, product browsing, cart management, and a profile system with camera permissions.
 
-1. Install dependencies
+📦 Installation
 
-   ```bash
-   npm install
-   ```
+Follow these steps to install and run the project locally:
 
-2. Start the app
+1️⃣ Install dependencies
+npm install
 
-   ```bash
-   npx expo start
-   ```
+2️⃣ Start the project
+npx expo start
 
-In the output, you'll find options to open the app in a
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+You can open the app using:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Expo Go
 
-## Get a fresh project
+Android Emulator
 
-When you're ready, run:
+iOS Simulator
 
-```bash
-npm run reset-project
-```
+Custom Dev Build
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+3️⃣ Required libraries used in the project
 
-## Learn more
+(These should already be installed if cloned properly)
 
-To learn more about developing your project with Expo, look at the following resources:
+npm install expo-router
+npm install @react-native-async-storage/async-storage
+npm install react-hook-form yup @hookform/resolvers
+npm install expo-camera
+npm install @expo/vector-icons
+npm install react-native-safe-area-context
+npm install expo-font
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+📸 Screenshots
 
-## Join the community
+Add your 4 tab screenshots by replacing the images below.
 
-Join our community of developers creating universal apps.
+🏠 Home Tab
+<img src="app/screenshots/1.jpeg" width="300"/>
+🔍 Search Tab
+<img src="app/screenshots/2.jpeg" width="300"/>
+🛍 Cart Tab
+<img src="app/screenshots/3.jpeg" width="300"/>
+👤 Profile Tab
+<img src="app/screenshots/4.jpeg" width="300"/>
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+🚀 Features
+🔐 Authentication
+
+Login & Register
+
+react-hook-form + yup validation
+
+"Remember me" support
+
+Form error handling
+
+Stored session data
+
+🛍 Product & Details Pages
+
+Product listing
+
+Product details page
+
+Beautiful UI styling
+
+Dynamic product routing (/products/[id])
+
+🛒 Shopping Cart (AsyncStorage)
+
+Add to cart
+
+Remove product
+
+Increase / Decrease quantity
+
+Total price calculation
+
+Persistent cart using AsyncStorage
+
+Cart badge counter in tab bar
+
+👤 Profile
+
+View & edit profile
+
+Upload/change avatar photo
+
+Uses Expo Camera
+
+Saves profile in AsyncStorage
+
+📷 Permissions Library (Expo Camera)
+
+Camera permissions
+
+Take a photo
+
+Preview & save
+
+Front camera support
