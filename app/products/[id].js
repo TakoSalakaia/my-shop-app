@@ -1,14 +1,15 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { useCart } from "../../../hooks/useCart";
-import { PRODUCTS } from "../../../utils/products";
+import { useCart } from "../../hooks/useCart";
+import { PRODUCTS } from "../../utils/products";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function ProductDetails() {
   const { id } = useLocalSearchParams();
   const router = useRouter();
-  const product = PRODUCTS.find((p) => String(p.id) === String(id));
   const { addToCart } = useCart();
+
+  const product = PRODUCTS.find((p) => String(p.id) === String(id));
 
   if (!product)
     return (
@@ -18,7 +19,7 @@ export default function ProductDetails() {
     );
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: "#000" }}>
+    <ScrollView style={s.container}>
       {/* BACK BTN */}
       <TouchableOpacity style={s.back} onPress={() => router.back()}>
         <Ionicons name="chevron-back" size={28} color="#fff" />
@@ -40,17 +41,41 @@ export default function ProductDetails() {
 }
 
 const s = StyleSheet.create({
-  back: { marginTop: 60, marginLeft: 20 },
+  container: {
+    flex: 1,
+    backgroundColor: "#000",
+  },
+  back: {
+    marginTop: 50,
+    paddingLeft: 20,
+    paddingVertical: 10,
+    width: 60,
+  },
   image: {
     width: "100%",
     height: 350,
-    marginTop: 10,
     backgroundColor: "#222",
+    marginTop: 10,
   },
-  content: { padding: 20 },
-  title: { fontSize: 26, fontWeight: "800", color: "#fff" },
-  price: { fontSize: 22, fontWeight: "700", color: "#b2f260", marginTop: 6 },
-  desc: { color: "#ccc", marginTop: 14, lineHeight: 22 },
+  content: {
+    padding: 20,
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: "800",
+    color: "#fff",
+  },
+  price: {
+    fontSize: 22,
+    fontWeight: "700",
+    color: "#b2f260",
+    marginTop: 6,
+  },
+  desc: {
+    color: "#ccc",
+    marginTop: 14,
+    lineHeight: 22,
+  },
   btn: {
     backgroundColor: "#b2f260",
     padding: 14,
@@ -63,5 +88,10 @@ const s = StyleSheet.create({
     fontSize: 16,
     fontWeight: "800",
   },
-  center: { flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#000" },
+  center: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#000",
+  },
 });
