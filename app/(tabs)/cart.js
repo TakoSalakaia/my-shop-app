@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet, SafeAreaView } from "react-native";
 import { useCart } from "../../hooks/useCart";
 import CartItem from "../../components/CartItem";
 
@@ -6,46 +6,52 @@ export default function CartPage() {
   const { cart, total, clearCart } = useCart();
 
   return (
-    <View style={s.container}>
-      <View style={s.headerRow}>
-        <Text style={s.header}>My Cart</Text>
+    <SafeAreaView style={s.safeArea}>
+      <View style={s.container}>
+        <View style={s.headerRow}>
+          <Text style={s.header}>My Cart</Text>
+
+          {cart.length > 0 && (
+            <TouchableOpacity onPress={clearCart}>
+              <Text style={s.clear}>Clear</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+
+        <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}>
+          {cart.length === 0 ? (
+            <Text style={s.empty}>Your cart is empty</Text>
+          ) : (
+            cart.map((item) => <CartItem key={item.id} item={item} />)
+          )}
+        </ScrollView>
 
         {cart.length > 0 && (
-          <TouchableOpacity onPress={clearCart}>
-            <Text style={s.clear}>Clear</Text>
-          </TouchableOpacity>
+          <View style={s.footer}>
+            <Text style={s.totalText}>
+              Total: <Text style={s.amount}>${total.toFixed(2)}</Text>
+            </Text>
+
+            <TouchableOpacity style={s.checkoutBtn}>
+              <Text style={s.checkoutText}>Checkout</Text>
+            </TouchableOpacity>
+          </View>
         )}
       </View>
-
-      <ScrollView showsVerticalScrollIndicator={false} style={{ flex: 1 }}>
-        {cart.length === 0 ? (
-          <Text style={s.empty}>Your cart is empty</Text>
-        ) : (
-          cart.map((item) => <CartItem key={item.id} item={item} />)
-        )}
-      </ScrollView>
-
-      {cart.length > 0 && (
-        <View style={s.footer}>
-          <Text style={s.totalText}>
-            Total: <Text style={s.amount}>${total.toFixed(2)}</Text>
-          </Text>
-
-          <TouchableOpacity style={s.checkoutBtn}>
-            <Text style={s.checkoutText}>Checkout</Text>
-          </TouchableOpacity>
-        </View>
-      )}
-    </View>
+    </SafeAreaView>
   );
 }
 
 const s = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: "#000",
+  },
   container: {
     flex: 1,
     backgroundColor: "#000",
     paddingHorizontal: 20,
-    paddingTop: 60,
+    paddingTop: 20, 
   },
   headerRow: {
     flexDirection: "row",

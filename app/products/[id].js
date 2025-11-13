@@ -1,5 +1,13 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  SafeAreaView,
+} from "react-native";
 import { useCart } from "../../hooks/useCart";
 import { PRODUCTS } from "../../utils/products";
 import { Ionicons } from "@expo/vector-icons";
@@ -13,40 +21,46 @@ export default function ProductDetails() {
 
   if (!product)
     return (
-      <View style={s.center}>
+      <SafeAreaView style={s.center}>
         <Text style={{ color: "#fff" }}>Product not found</Text>
-      </View>
+      </SafeAreaView>
     );
 
   return (
-    <ScrollView style={s.container}>
-      {/* BACK BTN */}
-      <TouchableOpacity style={s.back} onPress={() => router.back()}>
-        <Ionicons name="chevron-back" size={28} color="#fff" />
-      </TouchableOpacity>
-
-      <Image source={{ uri: product.image }} style={s.image} />
-
-      <View style={s.content}>
-        <Text style={s.title}>{product.title}</Text>
-        <Text style={s.price}>${product.price.toFixed(2)}</Text>
-        <Text style={s.desc}>{product.description}</Text>
-
-        <TouchableOpacity style={s.btn} onPress={() => addToCart(product)}>
-          <Text style={s.btnText}>Add to Cart</Text>
+    <SafeAreaView style={s.safeArea}>
+      <ScrollView style={s.container}>
+        {/* BACK BTN */}
+        <TouchableOpacity style={s.back} onPress={() => router.back()}>
+          <Ionicons name="chevron-back" size={28} color="#fff" />
         </TouchableOpacity>
-      </View>
-    </ScrollView>
+
+        <Image source={{ uri: product.image }} style={s.image} />
+
+        <View style={s.content}>
+          <Text style={s.title}>{product.title}</Text>
+          <Text style={s.price}>${product.price.toFixed(2)}</Text>
+          <Text style={s.desc}>{product.description}</Text>
+
+          <TouchableOpacity style={s.btn} onPress={() => addToCart(product)}>
+            <Text style={s.btnText}>Add to Cart</Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const s = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: "#000",
+  },
   container: {
     flex: 1,
     backgroundColor: "#000",
   },
   back: {
-    marginTop: 50,
+    marginTop: 15, 
     paddingLeft: 20,
     paddingVertical: 10,
     width: 60,
