@@ -1,46 +1,57 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  SafeAreaView,
+} from "react-native";
 import { useProfile } from "../../hooks/useProfile";
-
 
 export default function Profile() {
   const { profile } = useProfile();
 
   return (
-    <ScrollView style={s.container} contentContainerStyle={{ paddingBottom: 40 }}>
-      <View style={s.header}>
-        
-        <Image style={s.avatar} source={{ uri: profile.avatar }} />
+    <SafeAreaView style={s.safeArea}>
+      <ScrollView
+        style={s.container}
+        contentContainerStyle={{ paddingTop: 20, paddingBottom: 60 }}
+      >
+        <View style={s.header}>
+          <Image style={s.avatar} source={{ uri: profile.avatar }} />
 
-        <TouchableOpacity
-          style={s.changePhoto}
-          onPress={() => router.push("/camera")}
-        >
-          <Ionicons name="camera-outline" size={20} color="#b2f260" />
-          <Text style={s.changePhotoText}>Change Photo</Text>
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={s.changePhoto}
+            onPress={() => router.push("/camera")}
+          >
+            <Ionicons name="camera-outline" size={20} color="#b2f260" />
+            <Text style={s.changePhotoText}>Change Photo</Text>
+          </TouchableOpacity>
 
-        <Text style={s.name}>{profile.name}</Text>
-        <Text style={s.email}>{profile.email}</Text>
+          <Text style={s.name}>{profile.name}</Text>
+          <Text style={s.email}>{profile.email}</Text>
 
-        <TouchableOpacity
-          style={s.editBtn}
-          onPress={() => router.push("/edit-profile")}
-        >
-          <Ionicons name="create-outline" size={18} color="#b2f260" />
-          <Text style={s.editText}>Edit Profile</Text>
-        </TouchableOpacity>
-      </View>
+          <TouchableOpacity
+            style={s.editBtn}
+            onPress={() => router.push("/edit-profile")}
+          >
+            <Ionicons name="create-outline" size={18} color="#b2f260" />
+            <Text style={s.editText}>Edit Profile</Text>
+          </TouchableOpacity>
+        </View>
 
-      <View style={s.section}>
-        <Text style={s.sectionTitle}>Personal Information</Text>
+        <View style={s.section}>
+          <Text style={s.sectionTitle}>Personal Information</Text>
 
-        <InfoRow label="Full Name" value={profile.name} />
-        <InfoRow label="Birthdate" value={profile.birthday} />
-        <InfoRow label="Gender" value={profile.gender} />
-      </View>
-    </ScrollView>
+          <InfoRow label="Full Name" value={profile.name} />
+          <InfoRow label="Birthdate" value={profile.birthday} />
+          <InfoRow label="Gender" value={profile.gender} />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
@@ -54,8 +65,24 @@ function InfoRow({ label, value }) {
 }
 
 const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#000" },
-  header: { alignItems: "center", paddingVertical: 30 },
+ 
+  safeArea: {
+    flex: 1,
+    backgroundColor: "#000",
+  },
+
+  
+  container: {
+    flex: 1,
+    backgroundColor: "#000",
+  },
+
+  header: {
+    alignItems: "center",
+    paddingVertical: 30,
+    paddingTop: 20, 
+  },
+
   avatar: {
     width: 110,
     height: 110,
@@ -63,18 +90,29 @@ const s = StyleSheet.create({
     borderWidth: 2,
     borderColor: "#b2f260",
   },
+
   changePhoto: {
     flexDirection: "row",
     marginTop: 12,
     marginBottom: 12,
   },
+
   changePhotoText: {
     color: "#b2f260",
     marginLeft: 6,
     fontWeight: "600",
   },
-  name: { color: "#fff", fontSize: 24, fontWeight: "800" },
-  email: { color: "#bbb", marginTop: 4 },
+
+  name: {
+    color: "#fff",
+    fontSize: 24,
+    fontWeight: "800",
+  },
+
+  email: {
+    color: "#bbb",
+    marginTop: 4,
+  },
 
   editBtn: {
     flexDirection: "row",
@@ -86,7 +124,12 @@ const s = StyleSheet.create({
     borderColor: "#333",
     borderRadius: 8,
   },
-  editText: { color: "#b2f260", marginLeft: 6, fontWeight: "600" },
+
+  editText: {
+    color: "#b2f260",
+    marginLeft: 6,
+    fontWeight: "600",
+  },
 
   section: {
     marginTop: 25,
@@ -95,12 +138,14 @@ const s = StyleSheet.create({
     borderRadius: 14,
     marginHorizontal: 16,
   },
+
   sectionTitle: {
     color: "#b2f260",
     fontSize: 18,
     fontWeight: "700",
     marginBottom: 12,
   },
+
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -108,6 +153,13 @@ const s = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#222",
   },
-  label: { color: "#aaa" },
-  value: { color: "#fff", fontWeight: "600" },
+
+  label: {
+    color: "#aaa",
+  },
+
+  value: {
+    color: "#fff",
+    fontWeight: "600",
+  },
 });
